@@ -65,15 +65,3 @@ pip install -r requirements.txt
 cd tests && PYTHONPATH=.. pytest -q
 ```
 
-## Resume Bullets
-
-- Built an IAM audit platform with user-role-resource relationship modelling, anomaly detection, review workflow automation, and exportable governance evidence reports.
-- Implemented JWT and RBAC controls in a FastAPI backend while integrating a Neo4j sync pipeline for access graph visibility.
-- Designed end-to-end least-privilege review workflows with audit logs and report generation suitable for cybersecurity governance programs.
-
-## Interview Talking Points
-
-- Practical indicators for least-privilege violations in enterprise IAM
-- Why graph modelling improves visibility for indirect access paths
-- Differences between periodic access reviews and event-driven revocation
-- Governance controls needed for auditable IAM change management
