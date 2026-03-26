@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+iam_audit.db
+test_iam.db
+frontend/node_modules/
+frontend/dist/

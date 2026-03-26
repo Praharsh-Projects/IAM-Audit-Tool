@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: iam_audit
+      POSTGRES_USER: iam_user
+      POSTGRES_PASSWORD: iam_pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - iam_pg_data:/var/lib/postgresql/data
+
+  neo4j:
+    image: neo4j:5.26
+    environment:
+      NEO4J_AUTH: neo4j/neo4j_password
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    volumes:
+      - iam_neo4j_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://iam_user:iam_pass@db:5432/iam_audit
+      JWT_SECRET_KEY: change-this-secret
+      JWT_EXPIRE_MINUTES: 120
+      BACKEND_CORS_ORIGINS: http://localhost:5176
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USERNAME: neo4j
+      NEO4J_PASSWORD: neo4j_password
+    ports:
+      - "8003:8003"
+    depends_on:
+      - db
+      - neo4j
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_BASE_URL: http://localhost:8003
+    ports:
+      - "5176:5176"
+    depends_on:
+      - backend
+
+volumes:
+  iam_pg_data:
+  iam_neo4j_data:
